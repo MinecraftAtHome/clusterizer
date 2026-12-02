@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT\n            *\n        FROM\n            assignments\n        WHERE\n            task_id = $1\n            AND user_id = $2\n        FOR UPDATE\n        ",
+  "query": "\n        SELECT\n            *\n        FROM\n            assignments\n        WHERE\n            task_id = $1\n            AND user_id = $2\n        ORDER BY state = 'init' DESC\n        FOR UPDATE\n        ",
   "describe": {
     "columns": [
       {
@@ -61,5 +61,5 @@
       false
     ]
   },
-  "hash": "1260e6fd3c1f30f651d1f86bf86af3351a6629a942b732ccf6740b2e683eedae"
+  "hash": "bc038b2da1a777c2641fff772ab393481c02c30690a7c5edc886b081497549fa"
 }
