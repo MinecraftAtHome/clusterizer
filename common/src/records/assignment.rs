@@ -22,9 +22,9 @@ record_impl! {
         "$1::int8[] IS NULL OR array_position($1, id) IS NOT NULL"
         id: Vec<Id<Task>>,
         "$2::timestamptz[] IS NULL OR array_position($2, created_at) IS NOT NULL"
-        created_at: Vec<Id<User>>,
+        created_at: Vec<DateTime<Utc>>,
         "$3::timestamptz[] IS NULL OR array_position($3, deadline_at) IS NOT NULL"
-        deadline_at: Vec<AssignmentState>,
+        deadline_at: Vec<DateTime<Utc>>,
         "$4::int8[] IS NULL OR array_position($4, task_id) IS NOT NULL"
         task_id: Vec<Id<Task>>,
         "$5::int8[] IS NULL OR array_position($5, user_id) IS NOT NULL"
