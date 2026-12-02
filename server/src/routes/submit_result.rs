@@ -33,6 +33,7 @@ pub async fn submit_result(
         WHERE
             task_id = $1
             AND user_id = $2
+        ORDER BY state = 'init' DESC
         FOR UPDATE
         "#,
         task_id,
